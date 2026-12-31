@@ -11,6 +11,7 @@ jobs:
           node-version: '22'
       - run: corepack enable
       - run: corepack prepare pnpm@10.17.0 --activate
+      - uses: nuget/setup-nuget@v2
       - uses: microsoft/setup-msbuild@v2
       - name: Build web-panel
         working-directory: web-panel
@@ -18,9 +19,10 @@ jobs:
           pnpm install --frozen-lockfile
           pnpm run build
       - name: Build WandEnhancer.exe
-        run: msbuild WandEnhancer\WandEnhancer.csproj /p:Configuration=Release /t:Restore,Build
+        run: |
+          nuget restore WandEnhancer\packages.config -PackagesDirectory packages
+          msbuild WandEnhancer\WandEnhancer.csproj /p:Configuration=Release
       - uses: actions/upload-artifact@v4
         with:
           name: WandEnhancer
           path: WandEnhancer/bin/Release/WandEnhancer.exe
-
