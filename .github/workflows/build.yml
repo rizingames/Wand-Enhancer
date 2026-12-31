@@ -12,7 +12,13 @@ jobs:
       - run: corepack enable
       - run: corepack prepare pnpm@10.17.0 --activate
       - uses: microsoft/setup-msbuild@v2
-      - run: .\build.cmd
+      - name: Build web-panel
+        working-directory: web-panel
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+      - name: Build WandEnhancer.exe
+        run: msbuild WandEnhancer.sln /p:Configuration=Release /t:Restore,Build
       - uses: actions/upload-artifact@v4
         with:
           name: WandEnhancer
