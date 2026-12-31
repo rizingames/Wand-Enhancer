@@ -10,6 +10,7 @@ jobs:
         with:
           node-version: '20'
       - run: corepack enable
+      - run: corepack prepare pnpm@10.17.0 --activate
       - uses: microsoft/setup-msbuild@v2
       - run: .\build.cmd
       - uses: actions/upload-artifact@v4
